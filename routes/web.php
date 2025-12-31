@@ -41,14 +41,6 @@ Route::middleware('auth')->group(function () {
         return view('dashboard');
     })->name('dashboard');
 
-    // PERBAIKI: Rute /laporan harus lewat Controller agar data $reports muncul
-    // HAPUS: Route::get('/laporan', function () { return view('laporan'); }); 
-    Route::get('/laporan', [ReportController::class, 'index'])->name('laporan.index');
-
-    // PERBAIKI: Rute detail harus menggunakan ID dinamis {id}
-    // HAPUS: Route::get('/laporan/detail', function () { return view('detail_laporan'); });
-    Route::get('/laporan/{id}', [ReportController::class, 'show'])->name('laporan.show');
-
     // Rute Buat Laporan
     Route::get('/buat-laporan', [ReportController::class, 'create'])->name('laporan.create');
 
