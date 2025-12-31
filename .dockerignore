@@ -1,0 +1,15 @@
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/vendor
+/.git
+/.phpunit.cache
+/tests
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+DockerFile
+docker-compose.yml

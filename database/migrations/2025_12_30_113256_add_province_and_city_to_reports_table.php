@@ -10,8 +10,9 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->rememberToken();
+        Schema::table('reports', function (Blueprint $table) {
+            $table->string('province')->nullable()->after('location');
+            $table->string('city')->nullable()->after('province');
         });
     }
 
@@ -20,8 +21,8 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('remember_token');
+        Schema::table('reports', function (Blueprint $table) {
+            $table->dropColumn(['province', 'city']);
         });
     }
 };
